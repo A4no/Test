@@ -1,0 +1,22 @@
+stages:
+  ingest:
+    cmd: python src/components/data_ingestion.py
+    deps:
+      - data/raw/houses.csv
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+
+  train:
+    cmd: python src/components/model_trainer.py
+    deps:
+      - data/processed/train.csv
+      - config/config.yaml
+    outs:
+      - models/catboost_model.pkl
+
+  evaluate:
+    cmd: python src/components/model_evaluator.py
+    deps:
+      - data/processed/test.csv
+      - models/catboost_model.pkl

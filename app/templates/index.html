@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>House Price Prediction</title>
+    <style>
+      :root { font-family: system-ui, sans-serif; color: #172033; background: #f3f6fb; }
+      body { margin: 0; padding: 2rem 1rem; }
+      main { max-width: 760px; margin: auto; }
+      h1 { margin-bottom: .35rem; }
+      .intro { color: #536179; margin-top: 0; }
+      form, .results { background: white; border: 1px solid #dce3ed; border-radius: 12px; padding: 1.5rem; }
+      .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+      label { display: grid; gap: .4rem; font-size: .92rem; font-weight: 600; }
+      input { box-sizing: border-box; width: 100%; padding: .65rem; border: 1px solid #bdc8d8; border-radius: 6px; font: inherit; }
+      button { margin-top: 1.25rem; padding: .75rem 1rem; border: 0; border-radius: 6px; background: #2457c5; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+      .error { color: #a32121; background: #fff0f0; border-radius: 6px; padding: .75rem; }
+      .results { margin-top: 1.25rem; }
+      .results li { margin: .6rem 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>House Price Prediction</h1>
+      <p class="intro">Enter the eight values for one California housing row to compare the trained models.</p>
+
+      <form method="post">
+        <div class="fields">
+          {% for feature in features %}
+          <label for="{{ feature }}">{{ feature.replace("_", " ")|title }}
+            <input id="{{ feature }}" name="{{ feature }}" type="number" step="any"
+                   value="{{ values[feature] }}" required>
+          </label>
+          {% endfor %}
+        </div>
+        <button type="submit">Run prediction</button>
+      </form>
+
+      {% if error %}
+      <p class="error" role="alert">{{ error }}</p>
+      {% endif %}
+
+      {% if predictions is not none %}
+      <section class="results" aria-live="polite">
+        <h2>Predictions</h2>
+        <ul>
+          {% for model, result in predictions.items() %}
+          <li><strong>{{ model }}:</strong> ${{ "{:,.2f}".format(result) }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </main>
+  </body>
+</html>

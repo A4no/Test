@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "house_price_prediction"
+version = "0.1.0"
+description = "Production Ready ML Pipeline for House Price Prediction"
+authors = [{ name = "Arno", email = "arno@example.com" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
