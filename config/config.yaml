@@ -3,47 +3,45 @@ projects:
   version: "0.1"
 target_col: 'median_house_value'
 paths:
-  raw_data: 'data/real/california_housing.csv'
-  cleaned_data: 'C:\Users\Lenovo\Desktop\learning\my\data\preprocessed\california_housing.csv'
-  final_model: 'path_to_final_model'
+  raw_data: "data/real/california_housing.csv"
+  cleaned_data: "data/preprocessed/california_housing.csv"
+  final_model: "models/test_models/house_price_model.pkl"
 XGBModel:
-  model_name: 'house_price_model'
-  model_type: 'regression'
-  model: 'XGBoost'
-  xgb_model_path: 'models/test_models/xgb.pkl'
-  parameters: 
+  model_name: "house_price_model"
+  model_type: "regression"
+  model: "XGBoost"
+  xgb_model_path: "models/test_models/xgb.pkl"
+  parameters:
     subsample: 0.7
     n_estimators: 300
     max_depth: 3
     learning_rate: 0.05
-    
 SGDModel:
-  model_name: 'house_price_model'
-  model_type: 'regression'
-  model: 'SGDRegressor'
-  sgd_model_path: 'models/test_models/sgd.pkl'
-  parameters: 
+  model_name: "house_price_model"
+  model_type: "regression"
+  model: "SGDRegressor"
+  sgd_model_path: "models/test_models/sgd.pkl"
+  parameters:
     penalty: "l1"
     loss: "huber"
     alpha: 0.001
 DecisionTreeModel:
-  model_name: 'house_price_model'
-  model_type: 'regression'
-  model: 'DecisionTreeRegressor'
-  dt_model_path: 'models/test_models/dt.pkl'
-  parameters: 
+  model_name: "house_price_model"
+  model_type: "regression"
+  model: "DecisionTreeRegressor"
+  dt_model_path: "models/test_models/dt.pkl"
+  parameters:
     min_samples_split: 20
     min_samples_leaf: 8
     max_features: "log2"
     max_depth: 10
 VotingRegressorModel:
-  model_name: 'house_price_model'
-  model_type: 'regression'
-  model: 'VotingRegressor'
-  voting_model_path: 'path_to_voting_model'
+  model_name: "house_price_model"
+  model_type: "regression"
+  model: "VotingRegressor"
+  voting_model_path: "models/test_models/voting.pkl"
   parameters:
     estimators:
-      - ('xgb', XGBModel)
-      - ('sgd', SgdModel)
-      - ('dt', DecisionTreeModel)
-    
+      - ["xgb", "XGBModel"]
+      - ["sgd", "SGDModel"]
+      - ["dt", "DecisionTreeModel"]
